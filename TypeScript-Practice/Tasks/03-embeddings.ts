@@ -33,12 +33,12 @@ export type Chunk = {
 export type ScoredChunk = [chunkId : string , score : number];
 
 // TODO 4: type and implement cosine similarity
-export function cosineSimilarity(a: number, b: number) : number {
+export function cosineSimilarity(a: Embedding, b: Embedding) : number {
   throw new Error("TODO");
 }
 
 // TODO 5: type and implement: score all chunks, highest first, keep the top k
-export function rankChunks(query, chunks, k = 3) {
+export function rankChunks(query : Embedding, chunks : Chunk[], k = 3):ScoredChunk[] {
   throw new Error("TODO");
 }
 
