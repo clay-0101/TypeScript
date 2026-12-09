@@ -1,4 +1,4 @@
-import type { Request , Response} from "express"
+import type { NextFunction, Request , Response} from "express"
 import type { Note } from "../types/note.type.js";
 import NoteInstance from "../DAO/notes.dao.js";
 import sendResponse from "../utils/response.utils.js";
@@ -11,4 +11,17 @@ export async function createNoteController (req : Request<{}, {} , Note>  , res 
 
     sendResponse(res , 201 , "Note Created Successfully", newNote)
 
+}
+
+export async function getNoteController( req : Request<{id : string}, {}, {}> , res : Response){
+    const {id} = req.params
+
+    let note = await NoteInstance.getNoteById(id)
+
+    if(!note){
+        sendResponse(res , 404 , "Note not found")
+        return
+    }
+
+    sendResponse(res , 200 , "Note fetched successfully", note)
 }

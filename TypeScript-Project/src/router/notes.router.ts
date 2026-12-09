@@ -1,8 +1,11 @@
 import { Router } from "express";
-import { createNoteController } from "../controllers/notes.controller.js";
+import { createNoteController, getNoteController } from "../controllers/notes.controller.js";
+import { asyncHandler } from "../utils/error.utils.js";
 
 let router = Router()
 
-router.post("/", createNoteController)
+router.post("/", asyncHandler(createNoteController))
+
+router.get("/:id", asyncHandler(getNoteController))
 
 export default router
