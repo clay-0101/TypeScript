@@ -8,3 +8,14 @@ function requireEnv(variableName : string) :string | never {
 
     return process.env[variableName]
 }
+
+interface Env {
+    MONGO_URI : string
+}
+
+const ENV : Readonly<Env> = {
+    MONGO_URI : requireEnv("MONGO_URI")
+}
+
+
+export default ENV
