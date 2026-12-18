@@ -12,3 +12,5 @@ export default app
 
 // use this command for windows
 //  docker run -p 8080:3000 -e CHOKIDAR_USEPOLLING=true -v  "${PWD}/src:/app/src" clay-server:v2
+
+
